@@ -5,11 +5,43 @@
 
 
     <insert id="insert" useGeneratedKeys="true" keyProperty="id">
-        insert into orders (number, status, user_id, address_book_id, order_id, checkout_time, pay_method, pay_status,
-                            amount, remark,phone,address,consignee, estimate_delivery_time, delivery_status,
-                            pack_amount,tableware_number,tableware_status)
-                    values (#{number}, #{status}, #{userId}, #{addressBookId}, #{orderId},#{checkoutTime}, #{payMethod}, #{payStatus},
-                            #{amount}, #{remark},#{phone},#{address},#{consignee},#{estimateDeliveryTime},#{deliveryStatus},
-                            #{packAmount},#{tablewareNumber},#{tablewareStatus})
+        insert into orders (number, status, user_id, address_book_id, checkout_time, pay_method, pay_status,
+                            amount, remark,phone,address,consignee, estimated_delivery_time, delivery_status,
+                            pack_amount,tableware_number,tableware_status,order_time)
+                    values (#{number}, #{status}, #{userId}, #{addressBookId},#{checkoutTime}, #{payMethod}, #{payStatus},
+                            #{amount}, #{remark},#{phone},#{address},#{consignee},#{estimatedDeliveryTime},#{deliveryStatus},
+                            #{packAmount},#{tablewareNumber},#{tablewareStatus},#{orderTime})
     </insert>
+
+    <update id="update" parameterType="com.sky.entity.Orders">
+        update orders
+        <set>
+            <if test="cancelReason != null and cancelReason!='' ">
+                cancel_reason=#{cancelReason},
+            </if>
+            <if test="rejectionReason != null and rejectionReason!='' ">
+                rejection_reason=#{rejectionReason},
+            </if>
+            <if test="cancelTime != null">
+                cancel_time=#{cancelTime},
+            </if>
+            <if test="payStatus != null">
+                pay_status=#{payStatus},
+            </if>
+            <if test="payMethod != null">
+                pay_method=#{payMethod},
+            </if>
+            <if test="checkoutTime != null">
+                checkout_time=#{checkoutTime},
+            </if>
+            <if test="status != null">
+                status = #{status},
+            </if>
+            <if test="deliveryTime != null">
+                delivery_time = #{deliveryTime}
+            </if>
+        </set>
+        where id = #{id}
+    </update>
+
 </mapper>
