@@ -404,4 +404,31 @@ public class OrderServiceImpl implements OrderService {
 
         orderMapper.update(updateOrders);
     }
+
+    @Override
+    public void cancel(OrdersCancelDTO ordersCancelDTO) {
+        //根据id查询订单信息
+        Orders ordersDB = orderMapper.getById(ordersCancelDTO.getId());
+        //支付状态
+        Integer payStatus = ordersDB.getPayStatus();
+
+        if(payStatus.equals(Orders.PAID)){
+            //用户已支付，需要退款
+            //调用微信支付退款接口
+//            weChatPayUtil.refund(
+//                    orders.getNumber(), //商户订单号
+//                    orders.getNumber(), //商户退款单号
+//                    new BigDecimal(0.01),//退款金额，单位 元
+//                    new BigDecimal(0.01));//原订单金额
+            ordersDB.setPayStatus(Orders.CANCELLED); // 设置支付状态为取消
+        }
+        // 取消订单需要退款，根据订单id更新订单状态、取消原因、取消时间
+        Orders updateOrders = new Orders();
+        updateOrders.setId(ordersDB.getId());
+        updateOrders.setStatus(Orders.CANCELLED);
+        updateOrders.setCancelReason(ordersCancelDTO.getCancelReason());
+        updateOrders.setCancelTime(LocalDateTime.now());
+
+        orderMapper.update(updateOrders);
+    }
 }
