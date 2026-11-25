@@ -374,6 +374,10 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.update(orders);
     }
 
+    /**
+     * 商家拒单
+     * @param ordersRejectionDTO
+     */
     @Override
     public void rejection(OrdersRejectionDTO ordersRejectionDTO) {
         //根据id查询订单信息
@@ -405,6 +409,10 @@ public class OrderServiceImpl implements OrderService {
         orderMapper.update(updateOrders);
     }
 
+    /**
+     * 商家取消订单
+     * @param ordersCancelDTO
+     */
     @Override
     public void cancel(OrdersCancelDTO ordersCancelDTO) {
         //根据id查询订单信息
@@ -430,5 +438,24 @@ public class OrderServiceImpl implements OrderService {
         updateOrders.setCancelTime(LocalDateTime.now());
 
         orderMapper.update(updateOrders);
+    }
+
+    /**
+     * 商家派送
+     * @param id
+     */
+    @Override
+    public void delivery(Long id) {
+        //根据id查询订单信息
+        Orders ordersDB = orderMapper.getById(id);
+        //只有状态为待派送才能派送
+        if(!ordersDB.getStatus().equals(Orders.CONFIRMED)){
+            throw new OrderBusinessException(MessageConstant.ORDER_STATUS_ERROR);
+        }
+        Orders orders = new Orders();
+        orders.setId(id);
+        // 更新订单状态,状态转为派送中
+        orders.setStatus(Orders.DELIVERY_IN_PROGRESS);
+        orderMapper.update(orders);
     }
 }

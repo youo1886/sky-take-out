@@ -86,4 +86,10 @@ public interface OrderService {
      * @param ordersCancelDTO
      */
     void cancel(OrdersCancelDTO ordersCancelDTO);
+
+    /**
+     * 商家派送
+     * @param id
+     */
+    void delivery(Long id);
 }
