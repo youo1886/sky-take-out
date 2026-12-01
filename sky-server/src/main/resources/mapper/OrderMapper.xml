@@ -44,7 +44,7 @@
         where id = #{id}
     </update>
     <select id="pageQuery" resultType="com.sky.entity.Orders">
-        select *from orders
+        select * from orders
         <where>
             <if test="phone !=null and phone != ''"> and phone like concat('%',#{phone},'%')</if>
             <if test="number !=null and number !=''">and number like concat('%',#{number},'%')</if>
@@ -54,5 +54,14 @@
             <if test="endTime != null">and order_time &lt;= #{endTime}</if>
         </where>
     </select>
+    <select id="sumByMap" resultType="java.lang.Double">
+        select sum(amount) from orders
+        <where>
+            <if test="begin != null">and order_time &gt;= #{begin}</if>
+            <if test="end != null">and order_time &lt;= #{end}</if>
+            <if test="status != null">and status = #{status}</if>
+        </where>
+    </select>
+
 
 </mapper>
