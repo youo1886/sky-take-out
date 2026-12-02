@@ -22,6 +22,7 @@ public class OrderTask {
      */
     @Scheduled(cron = "0 * * * * ? ")//每分钟执行一次
     public void processTimeoutOrder(){
+        //超时未支付的订单
         log.info("处理超时订单{}", LocalDateTime.now());
 
         LocalDateTime time = LocalDateTime.now().plusMinutes(-15);
